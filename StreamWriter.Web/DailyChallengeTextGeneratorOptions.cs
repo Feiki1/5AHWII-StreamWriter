@@ -14,6 +14,7 @@ namespace StreamWriter.Web
         public string[] Texts { get; set; } = [];
         public int DelaySeconds { get; set; }
         public double SpecialCharacterRatio { get; set; }
+        public double FailureRatio { get; set; }
         public DailyChallengeTextGeneratorConfiguration? Inner { get; set; }
     }
 }

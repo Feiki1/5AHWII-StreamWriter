@@ -18,6 +18,9 @@ namespace StreamWriter.Web
                 "randomspecialcharacters" => new DailyChallengeWithRandomSpecialCharactersTextGenerator(
                     CreateInner(configuration),
                     ValidateRatio(configuration.SpecialCharacterRatio)),
+                "failing" => new FailingTextGenerator(
+                    ValidateRatio(configuration.FailureRatio),
+                    CreateInner(configuration)),
                 _ => throw new InvalidOperationException(
                     $"Unknown daily challenge text generator type '{configuration.Type}'.")
             };
@@ -60,7 +63,12 @@ namespace StreamWriter.Web
         {
             if (double.IsNaN(ratio) || double.IsInfinity(ratio) || ratio < 0)
             {
-                throw new InvalidOperationException("SpecialCharacterRatio must be a finite, non-negative value.");
+                throw new InvalidOperationException("The ratio must be a finite, non-negative value no greater than 1.");
+            }
+
+            if (ratio > 1)
+            {
+                throw new InvalidOperationException("The ratio must not be greater than 1.");
             }
 
             return ratio;
