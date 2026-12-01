@@ -14,10 +14,20 @@ namespace StreamWriter.Web.Controllers
         }
 
         [HttpGet("text")]
-        public async Task<string> GetDailyChallengeText()
+        public async Task<IActionResult> GetDailyChallengeText()
         {
-            string text = await _dailyChallengeTextGenerator.GetText();
-            return text;
+            try
+            {
+                string text = await _dailyChallengeTextGenerator.GetText();
+                return Ok(text);
+            }
+            catch (InvalidOperationException exception)
+            {
+                return Problem(
+                    statusCode: StatusCodes.Status500InternalServerError,
+                    title: "Daily challenge text generation failed.",
+                    detail: exception.Message);
+            }
         }
     }
 }
